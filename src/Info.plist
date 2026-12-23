@@ -38,6 +38,14 @@
 	<string>Proyectos lee las carpetas de los proyectos que añades.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
 	<string>Proyectos lee las carpetas de los proyectos que añades.</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/jpcpamies/proyectos/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>4XZLClIGqSN4mQQ6p2dmkhyjvr+GlIozRC1jNwz/uyo=</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<integer>86400</integer>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Jordi Pàmies</string>
 </dict>

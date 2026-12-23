@@ -89,10 +89,17 @@
       h('h2', 'Acerca de'),
       h('div.about', PR.rocket(44), h('div', h('div.about-name', 'Proyectos'), h('div.set-hint', 'Versión ' + (info.version || 'dev')))),
       h('p.set-intro', 'El sitio central para ver todos tus proyectos y cómo va cada uno.'),
+      row(
+        'Buscar actualizaciones automáticas',
+        info.autoUpdate ? 'La app busca una versión nueva al abrirse y una vez al día.' : 'Desactivado: la app solo busca una versión nueva cuando tú lo pides.',
+        h('button.switch', { class: info.autoUpdate ? 'on' : '', title: 'Buscar actualizaciones automáticas', onclick: async () => { PR.info.autoUpdate = await PR.native.call('update.auto', { on: !info.autoUpdate }).catch(() => info.autoUpdate); render(); } }, h('i')),
+      ),
+      row('Actualizaciones', null, h('button.btn.small.outline', { onclick: () => PR.native.call('update.check') }, 'Buscar ahora')),
       row('Tus ajustes', PR.shortPath(info.statePath || ''), h('button.btn.small.outline', { onclick: () => PR.native.call('file.reveal', { path: info.statePath }) }, 'Mostrar')),
       row('Datos leídos por Claude', PR.shortPath(info.dataPath || ''), h('button.btn.small.outline', { onclick: () => PR.native.call('file.reveal', { path: info.dataPath }) }, 'Mostrar')),
       h('h4', 'Diagramas'),
       h('p.set-note', 'Los diagramas los dibuja Mermaid 13.0.0 (licencia MIT), que va dentro de la app: no se carga nada de internet.'),
+      h('p.set-note', 'Las actualizaciones las hace Sparkle (licencia MIT). La app no es un producto de Anthropic ni está avalada por ella.'),
     ];
   }
 

@@ -15,11 +15,15 @@
 // or one Claude writes from the project plan when the user asks, kept in Application Support.
 // Nothing is ever written inside a project folder.
 //
+// Updates: Sparkle (Contents/Frameworks) reads the feed named in Info.plist at launch and
+// once a day, shows the new version and replaces the app. Off in snapshots and with --state.
+//
 // Development helpers:
 //   Proyectos --snapshot out.png [--delay 2.5] [--eval "js"] [--state file.json] [--size 1240x820]
 // loads the app, optionally runs some JavaScript, prints window.__out, writes a PNG and quits.
 //   PROYECTOS_CLAUDE_BIN=/path/to/fake-claude   uses that executable instead of the real one.
 import AppKit
+import Sparkle
 import WebKit
 
 // MARK: - Paths and arguments
@@ -417,9 +421,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     /// What the build on disk is made of, as last seen. A newer one is taken in without closing the app.
     private var build: [String: String] = [:]
     private var buildSeen = ""
+    /// Sparkle: looks for a newer version, shows its own window and replaces the app. Off in snapshots and demos.
+    private var updater: SPUStandardUpdaterController?
+
+    /// Once the app runs from somewhere else the installer disk is no longer needed, and while it
+    /// stays mounted macOS lists the copy inside it as a second app. Sparkle's own mounts are hidden.
+    private func ejectInstallerDisk() {
+        let own = Bundle.main.bundleURL.resolvingSymlinksInPath().path
+        let name = Bundle.main.bundleURL.lastPathComponent
+        guard let id = Bundle.main.bundleIdentifier else { return }
+        DispatchQueue.global(qos: .utility).async {
+            let volumes = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: [.volumeIsReadOnlyKey], options: [.skipHiddenVolumes]) ?? []
+            for volume in volumes where volume.path.hasPrefix("/Volumes/") && !own.hasPrefix(volume.path + "/") {
+                guard (try? volume.resourceValues(forKeys: [.volumeIsReadOnlyKey]))?.volumeIsReadOnly == true,
+                      Bundle(url: volume.appendingPathComponent(name))?.bundleIdentifier == id else { continue }
+                try? NSWorkspace.shared.unmountAndEjectDevice(at: volume)
+            }
+        }
+    }
 
     func applicationDidFinishLaunching(_ n: Notification) {
         buildMenu()
+        if argument("--snapshot") == nil { ejectInstallerDisk() }
 
         let config = WKWebViewConfiguration()
         // Claude's work goes on with the window hidden or the screen locked: the page is not put to sleep.
@@ -472,6 +495,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         else {
             build = readBuild() ?? [:]
             Timer.scheduledTimer(withTimeInterval: 4, repeats: true) { [weak self] _ in self?.checkBuild() }
+            if argument("--state") == nil {
+                // Sparkle checks once a day on its own (Info.plist); this adds a quiet check at every launch.
+                let controller = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil, userDriverDelegate: nil)
+                updater = controller
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3) { if controller.updater.automaticallyChecksForUpdates { controller.updater.checkForUpdatesInBackground() } }
+            }
         }
     }
 
@@ -604,7 +633,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "app.info":
             let info = Bundle.main.infoDictionary ?? [:]
             replyHandler(["version": info["CFBundleShortVersionString"] as? String ?? "", "statePath": stateURL.path, "dataPath": dataDir.path, "home": home,
-                          "claudeApp": NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop") != nil], nil)
+                          "claudeApp": NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop") != nil,
+                          "autoUpdate": updater?.updater.automaticallyChecksForUpdates ?? false, "canUpdate": updater != nil], nil)
+
+        case "update.auto":
+            // The switch in Ajustes: Sparkle keeps the choice (SUEnableAutomaticChecks in the user's defaults).
+            if let on = body["on"] as? Bool { updater?.updater.automaticallyChecksForUpdates = on }
+            replyHandler(updater?.updater.automaticallyChecksForUpdates ?? false, nil)
+
+        case "update.check":
+            // «Buscar actualizaciones» in Ajustes: Sparkle answers in its own window.
+            checkForUpdates()
+            replyHandler(updater != nil, nil)
 
         case "clipboard.write":
             NSPasteboard.general.clearContents()
@@ -722,6 +762,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         add("Proyectos", [
             item("Acerca de Proyectos", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+            item("Buscar actualizaciones…", #selector(checkForUpdates)),
             .separator(),
             item("Ajustes…", #selector(openSettings), ","),
             .separator(),
@@ -756,6 +797,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         NSApp.mainMenu = main
     }
 
+    @objc private func checkForUpdates() { updater?.checkForUpdates(nil) }
     @objc private func openSettings() { send(["type": "menu", "action": "settings"]) }
     @objc private func focusSearch() { send(["type": "menu", "action": "search"]) }
     @objc private func refresh() { send(["type": "menu", "action": "refresh"]) }

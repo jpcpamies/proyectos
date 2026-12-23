@@ -4,6 +4,9 @@ dist/
 .DS_Store
 __pycache__/
 node_modules/
+.dmgbuild/
+# Sparkle is downloaded by scripts/sparkle.sh, never committed.
+/vendor/
 .claude/
 # Real project data never goes in the repository: only the made-up example in samples/.
 datos-reales/
