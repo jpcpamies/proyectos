@@ -45,7 +45,7 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 
 ### Fase 4 · Distribución
 - [x] Imagen de disco y actualización con Sparkle, como Archivador Skills. Probada con una copia 0.0.9 que se actualizó sola a la 0.1.0 desde un servidor local
-- [ ] Hacer público el repositorio
+- [x] Hacer público el repositorio y publicar la 0.1.0
 
 ## Notas de la Fase 1
 - Probado con `--snapshot`: portada, vista de proyecto, 16 vistas de diagrama, ajustes, diálogo de añadir, proyecto sin datos y lectura completa con `fake-claude`.
