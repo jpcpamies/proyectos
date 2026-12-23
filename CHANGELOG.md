@@ -9,3 +9,4 @@
 - Diagramas con Mermaid, dentro de la app y sin internet: de un proyecto y de todos a la vez, agrupados por la pregunta que responden. Cada uno se puede mover y ampliar.
 - Datos: la app lee el `datos.json` de la carpeta si existe; si no, Claude Code lee la carpeta en solo lectura cuando lo pides.
 - Los archivos se vuelven a leer cada 15 minutos; Claude solo trabaja cuando pulsas «Refrescar».
+- Imagen de disco para instalarla y actualizaciones desde la propia app, con Sparkle.

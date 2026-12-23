@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="../../releases/latest"><b>⬇︎ Descargar la última versión</b></a>
+</p>
+
+<p align="center">
   <img src="docs/capturas/portada.png" width="880" alt="Portada de Proyectos: una tarjeta por proyecto con su avance y lo que espera">
 </p>
 
@@ -49,15 +53,43 @@ Claude solo trabaja cuando lo pides, con la sesión de Claude Code que ya tienes
 | ¿Cómo se relaciona todo? | Mapa mental · Flujo | Mapa de proyectos |
 | Del proyecto | Los que traiga su `datos.json` en `diagramas` | |
 
+## Requisitos
+
+- macOS 13 Ventura o posterior, en Mac con Apple silicon o Intel.
+- Para que Claude lea un proyecto sin `datos.json`: Claude Code instalado y con la sesión iniciada. Lo demás funciona sin él.
+- Para añadir un proyecto por su dirección de GitHub: `git`, que viene con las herramientas de línea de comandos de Xcode.
+
+## Instalación
+
+1. Descarga `Proyectos-<versión>.dmg` desde [Releases](../../releases/latest).
+2. Ábrelo y arrastra **Proyectos** a la carpeta **Aplicaciones**.
+3. Abre la app. La primera vez, macOS muestra un aviso (ver abajo).
+
+### Primera apertura: aviso de macOS
+
+Proyectos todavía no está firmada con un certificado de desarrollador de Apple, así que macOS la bloquea la primera vez:
+
+1. Intenta abrirla y pulsa **Aceptar** en el aviso. No pulses «Trasladar a la Papelera».
+2. Ve a **Ajustes del Sistema › Privacidad y seguridad** y baja hasta **Seguridad**.
+3. Junto al mensaje sobre «Proyectos», pulsa **Abrir igualmente** y confirma con tu contraseña o Touch ID.
+
+A partir de ahí se abre con normalidad. La imagen de disco trae estos pasos en «Primeros pasos».
+
+### Actualizaciones
+
+La app busca una versión nueva al abrirse y una vez al día, te la enseña y, si aceptas, la descarga, comprueba su firma y se sustituye sola. También a mano, en **Proyectos › Buscar actualizaciones…** o en **Ajustes › Acerca de**, donde se puede desactivar la búsqueda automática.
+
 ## Compilar
 
-Hace falta macOS 13 o posterior y las herramientas de línea de comandos de Xcode. No hay proyecto de Xcode ni dependencias que instalar.
+Hace falta macOS 13 o posterior y las herramientas de línea de comandos de Xcode. No hay proyecto de Xcode. La primera vez, `scripts/sparkle.sh` descarga Sparkle y comprueba su huella.
 
 ```bash
 scripts/build.sh
 ```
 
 Compila `src/main.swift`, genera el icono con `src/icon.swift`, firma e instala en `/Applications/Proyectos.app`. Con `--no-install` solo compila.
+
+Para publicar una versión: sube el número en `src/Info.plist` (los dos campos, iguales), añade su sección en `CHANGELOG.md` y ejecuta `scripts/release.sh`. Deja en `dist/` la imagen de disco universal, su huella y `appcast.xml`, que se adjuntan a la Release `v<versión>`. La firma de las actualizaciones usa una clave privada que solo está en el llavero del autor.
 
 ## Probar sin datos reales
 
@@ -77,11 +109,17 @@ Monta en `build.noindex/demo/` los proyectos inventados de `samples/` con fechas
 - `src/main.swift`: la ventana, los menús y el puente con la web. Un solo archivo, compilado con `swiftc`.
 - `src/web/`: la interfaz, en HTML, CSS y JavaScript sin empaquetador. Un archivo por vista, colgando del global `PR`.
 - `src/icon.swift`: dibuja el icono.
-- `scripts/`: compilar, demo, servidor de desarrollo y doble de Claude.
+- `src/dmg-background.swift` y `src/dmg-guide.html`: fondo y guía de la imagen de disco.
+- `scripts/`: compilar, publicar, demo, servidor de desarrollo y doble de Claude.
 - `samples/`: proyectos de ejemplo inventados.
 
 Los ajustes y los datos viven en `~/Library/Application Support/Proyectos/`.
 
 ## Dependencias
 
-Una sola, incluida en el repositorio: [Mermaid](https://mermaid.js.org) 13.0.0, licencia MIT (`src/web/vendor/mermaid-LICENSE.txt` y `mermaid-THIRD_PARTY_NOTICES.txt`). Va dentro de la app; no se carga nada de internet.
+- [Mermaid](https://mermaid.js.org) 13.0.0, licencia MIT, incluida en el repositorio (`src/web/vendor/mermaid-LICENSE.txt` y `mermaid-THIRD_PARTY_NOTICES.txt`). Va dentro de la app; los diagramas no cargan nada de internet.
+- [Sparkle](https://sparkle-project.org) 2.11.0, licencia MIT, para las actualizaciones. La descarga `scripts/sparkle.sh` al compilar y su licencia va dentro de la app.
+
+## Licencia
+
+Software propietario: puedes descargar y usar la app; ver [LICENSE](LICENSE). No es un producto de Anthropic ni está avalado por ella.

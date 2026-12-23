@@ -12,7 +12,8 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 | 2026-12-23 | Si la carpeta trae `datos.json` (formato del skill, §6), la app lo lee tal cual. Si no, Claude Code lee la carpeta en solo lectura cuando se pulsa «Refrescar» y la app guarda el resultado en `~/Library/Application Support/Proyectos/datos/`. Nunca se escribe dentro de un proyecto. |
 | 2026-12-23 | Claude solo trabaja a petición. Releer archivos sí es automático (cada 15 min y al volver a la app). |
 | 2026-12-23 | Ningún porcentaje inventado: lo que no está medido sale como «sin medir» y no entra en los gráficos. |
-| 2026-12-23 | Repositorio privado, sin Sparkle ni imagen de disco por ahora. Por defecto, a falta de respuesta de Jordi. |
+| 2026-12-23 | ~~Repositorio privado, sin Sparkle ni imagen de disco por ahora. Por defecto, a falta de respuesta de Jordi.~~ Sustituida el mismo día por la siguiente. |
+| 2026-12-23 | Repositorio público, con Sparkle e imagen de disco, como TeleProm y Archivador Skills. Decidido por Jordi. |
 | 2026-12-23 | La carpeta y el repositorio se llaman `proyectos`, sin prefijo «app-», como el resto de la familia. (Jordi) |
 | 2026-12-23 | Icono: variante «a», el cohete grande a 45° con base ancha de humo. (Jordi) |
 | 2026-12-23 | Mermaid 13.0.0 va dentro de la app; es la única dependencia. Sankey descartado: no admite acentos ni «ñ». |
@@ -42,8 +43,8 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 - [ ] Atajos de teclado y arrastrar para ordenar la lista
 - [ ] Historial: guardar cada lectura con su fecha para ver cómo avanza un proyecto
 
-### Fase 4 · Distribución (si se quiere)
-- [ ] Imagen de disco y actualización con Sparkle, como Archivador Skills
+### Fase 4 · Distribución
+- [x] Imagen de disco y actualización con Sparkle, como Archivador Skills. Probada con una copia 0.0.9 que se actualizó sola a la 0.1.0 desde un servidor local
 - [ ] Hacer público el repositorio
 
 ## Notas de la Fase 1
