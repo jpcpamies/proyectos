@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""A stand-in for the `claude` command, for development and tests without an account.
+
+It accepts the arguments the app uses (`-p … --output-format stream-json`, `auth status`)
+and answers in the same shape as the real command. Asked to read a project, it builds the
+data from the checkboxes of the PROJECT_PLAN.md in the folder it is run in. Use it with:
+
+    PROYECTOS_CLAUDE_BIN=scripts/fake-claude build.noindex/Proyectos.app/Contents/MacOS/Proyectos
+
+FAKE_CLAUDE_FAIL=login makes every request fail like an expired session.
+"""
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+args = sys.argv[1:]
+
+if args[:2] == ["auth", "status"]:
+    print(json.dumps({"loggedIn": os.environ.get("FAKE_CLAUDE_FAIL") != "login", "authMethod": "claude.ai", "subscriptionType": "max"}))
+    sys.exit(0)
+
+if args[:2] == ["auth", "login"]:
+    print("Opening browser to sign in…", flush=True)
+    time.sleep(2)
+    print("Login successful.")
+    sys.exit(0)
+
+sys.stdin.read()
+stream = "stream-json" in args
+
+
+def read_plan():
+    """Phases and their checkboxes, from the first plan file found in the current folder."""
+    for name in ("PROJECT_PLAN.md", "docs/PROJECT_PLAN.md", "PLAN.md", "ROADMAP.md", "TODO.md"):
+        if Path(name).is_file():
+            phases, current = [], None
+            for line in Path(name).read_text(errors="replace").splitlines():
+                head = re.match(r"^##\s+(.*)", line)
+                box = re.match(r"^\s*[-*]\s+\[( |x|X)\]\s+(.*)", line)
+                if head:
+                    current = [head.group(1).strip(), []]
+                    phases.append(current)
+                elif box and current:
+                    current[1].append([box.group(2).strip(), box.group(1) != " "])
+            return name, phases
+    return None, []
+
+
+def data():
+    name, phases = read_plan()
+    items, pending = [], []
+    for title, tasks in phases:
+        if not tasks:
+            continue
+        done = sum(1 for t in tasks if t[1])
+        left = [t[0] for t in tasks if not t[1]]
+        items.append([title, round(100 * done / len(tasks)), left[0] if left else "Nada", tasks])
+        pending += [(title, t) for t in left[:1]]
+    measured = [i[1] for i in items]
+    return {
+        "resumen": f"Lectura de prueba de {name or 'la carpeta'}: {len(items)} fases con tareas." if items else "Lectura de prueba: no hay un plan con casillas en esta carpeta.",
+        "atencion": [],
+        "revisar": [],
+        "enMarcha": [{"id": f"t{i}", "titulo": task, "pide": f"Siguiente tarea de «{phase}».", "etiqueta": "Plan"} for i, (phase, task) in enumerate(pending[:3])],
+        "porCerrar": [],
+        "registro": [],
+        "plan": {"titulo": "Plan del proyecto", "media": round(sum(measured) / len(measured)) if measured else None, "nota": "Datos de prueba: salen de las casillas del plan, sin llamar a Claude.", "items": items},
+        "artefactos": [],
+    }
+
+
+if os.environ.get("FAKE_CLAUDE_FAIL") == "login":
+    text, is_error = "Failed to authenticate: this login reached its time limit. Run `claude auth login` to sign in again", True
+else:
+    text, is_error = json.dumps(data(), ensure_ascii=False), False
+
+result = {"type": "result", "subtype": "success", "is_error": is_error, "result": text, "num_turns": 1}
+
+if stream:
+    print(json.dumps({"type": "system", "subtype": "init"}), flush=True)
+    if not is_error:
+        step = max(40, len(text) // 14)
+        for i in range(0, len(text), step):
+            print(json.dumps({"type": "stream_event", "event": {"type": "content_block_delta", "delta": {"type": "text_delta", "text": text[i:i + step]}}}), flush=True)
+            time.sleep(0.05)
+print(json.dumps(result), flush=True)

@@ -1,0 +1,187 @@
+{
+  "proyecto": "Academia de cocina",
+  "alcance": "Cursos de cocina en vídeo con suscripción mensual",
+  "actualizado": "2026-12-23T09:30:00Z",
+  "zona": "Europe/Madrid",
+  "enlaceHilo": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=",
+  "fuente": {
+    "ruta": "academia-de-cocina/datos.json"
+  },
+  "resueltos": 12,
+  "resumen": "Los tres primeros cursos están grabados. Falta montar los vídeos del tercero y conectar el cobro de la suscripción.",
+  "atencion": [
+    {
+      "id": "ac01",
+      "titulo": "Precio de la suscripción",
+      "pide": "Dos propuestas: 9 o 14 euros al mes. Falta que elijas.",
+      "desde": "2026-12-22T10:00:00Z",
+      "creado": "2026-12-17T10:00:00Z",
+      "etiqueta": "Decisión",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac01"
+    }
+  ],
+  "revisar": [
+    {
+      "id": "ac02",
+      "titulo": "Portada del curso de arroces",
+      "pide": "Tres opciones de portada para elegir.",
+      "desde": "2026-12-22T19:00:00Z",
+      "creado": "2026-12-21T09:00:00Z",
+      "etiqueta": "Diseño",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac02"
+    }
+  ],
+  "enMarcha": [
+    {
+      "id": "ac03",
+      "titulo": "Montaje del curso de repostería",
+      "pide": "Montados 5 de 12 vídeos.",
+      "desde": "2026-12-23T09:00:00Z",
+      "creado": "2026-12-19T09:00:00Z",
+      "etiqueta": "Vídeo",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac03"
+    },
+    {
+      "id": "ac04",
+      "titulo": "Página de alta",
+      "pide": "Formulario de registro y bienvenida.",
+      "desde": "2026-12-23T08:10:00Z",
+      "creado": "2026-12-22T15:00:00Z",
+      "etiqueta": "Web",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac04"
+    },
+    {
+      "id": "ac05",
+      "titulo": "Subtítulos automáticos",
+      "pide": "Generando subtítulos de los cursos ya publicados.",
+      "desde": "2026-12-22T21:00:00Z",
+      "creado": "2026-12-22T12:00:00Z",
+      "etiqueta": "Vídeo",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac05"
+    }
+  ],
+  "porCerrar": [
+    {
+      "id": "ac06",
+      "titulo": "Guion del curso de arroces",
+      "pide": "Aprobado.",
+      "desde": "2026-12-15T12:00:00Z",
+      "creado": "2026-12-11T09:00:00Z",
+      "etiqueta": "Guion",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO1111111111111111?thread=ac06"
+    }
+  ],
+  "registro": [
+    [
+      "Curso de arroces publicado",
+      "2026-12-19T18:00:00Z"
+    ],
+    [
+      "Curso de cuchillos publicado",
+      "2026-12-14T17:00:00Z"
+    ],
+    [
+      "Plataforma de vídeo elegida",
+      "2026-12-08T11:00:00Z"
+    ]
+  ],
+  "plan": {
+    "titulo": "Plan de la academia",
+    "media": 28,
+    "nota": "Avance medido por tareas hechas.",
+    "items": [
+      [
+        "Cursos grabados",
+        60,
+        "Dos cursos por grabar",
+        [
+          [
+            "Cuchillos",
+            true
+          ],
+          [
+            "Arroces",
+            true
+          ],
+          [
+            "Repostería",
+            true
+          ],
+          [
+            "Salsas",
+            false
+          ],
+          [
+            "Pan",
+            false
+          ]
+        ]
+      ],
+      [
+        "Montaje",
+        40,
+        "Repostería a medias",
+        [
+          [
+            "Cuchillos",
+            true
+          ],
+          [
+            "Arroces",
+            true
+          ],
+          [
+            "Repostería",
+            false
+          ],
+          [
+            "Salsas",
+            false
+          ],
+          [
+            "Pan",
+            false
+          ]
+        ]
+      ],
+      [
+        "Suscripción y cobro",
+        0,
+        "Decidir el precio",
+        [
+          [
+            "Elegir precio",
+            false
+          ],
+          [
+            "Conectar el cobro",
+            false
+          ],
+          [
+            "Página de alta",
+            false
+          ]
+        ]
+      ],
+      [
+        "Lanzamiento",
+        null,
+        "Sin fecha todavía",
+        []
+      ]
+    ]
+  },
+  "artefactos": [
+    {
+      "titulo": "Calendario de grabaciones",
+      "url": "https://claude.ai/artifact/ejemplo-calendario",
+      "fecha": "2026-12-12T10:00:00Z"
+    }
+  ]
+}

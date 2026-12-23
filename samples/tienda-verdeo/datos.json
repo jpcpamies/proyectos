@@ -1,0 +1,344 @@
+{
+  "proyecto": "Tienda Verdeo",
+  "alcance": "Tienda en línea de plantas de interior: catálogo, carrito, pago y envíos",
+  "actualizado": "2026-12-23T10:05:00Z",
+  "zona": "Europe/Madrid",
+  "enlaceHilo": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=",
+  "fuente": {
+    "ruta": "tienda-verdeo/datos.json"
+  },
+  "resueltos": 41,
+  "resumen": "El catálogo y el carrito están hechos y probados. El pago con tarjeta funciona en pruebas; falta decidir la empresa de envíos y revisar los textos legales antes de abrir la tienda.",
+  "atencion": [
+    {
+      "id": "ej01",
+      "titulo": "Elegir empresa de envíos",
+      "pide": "Hay dos presupuestos comparados; falta que elijas uno para cerrar los costes de envío.",
+      "desde": "2026-12-23T08:40:00Z",
+      "creado": "2026-12-18T09:00:00Z",
+      "etiqueta": "Decisión",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej01"
+    },
+    {
+      "id": "ej02",
+      "titulo": "Fotos de las plantas grandes",
+      "pide": "Faltan 12 fotos con fondo blanco. ¿Las haces tú o se encargan fuera?",
+      "desde": "2026-12-22T17:10:00Z",
+      "creado": "2026-12-20T11:30:00Z",
+      "etiqueta": "Pregunta",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej02"
+    },
+    {
+      "id": "ej03",
+      "titulo": "Permiso para probar pagos reales",
+      "pide": "Las pruebas con tarjeta de ejemplo pasan. Para probar con una tarjeta real hace falta tu visto bueno.",
+      "desde": "2026-12-22T12:00:00Z",
+      "creado": "2026-12-21T10:00:00Z",
+      "etiqueta": "Permiso",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej03"
+    }
+  ],
+  "revisar": [
+    {
+      "id": "ej04",
+      "titulo": "Página de producto, versión 2",
+      "pide": "Lista para que la mires: galería, cuidados de la planta y botón de compra.",
+      "desde": "2026-12-23T09:15:00Z",
+      "creado": "2026-12-19T15:00:00Z",
+      "etiqueta": "Diseño",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej04"
+    },
+    {
+      "id": "ej05",
+      "titulo": "Correo de confirmación de pedido",
+      "pide": "Borrador del correo que recibe el cliente al comprar.",
+      "desde": "2026-12-21T18:30:00Z",
+      "creado": "2026-12-21T16:00:00Z",
+      "etiqueta": "Textos",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej05"
+    }
+  ],
+  "enMarcha": [
+    {
+      "id": "ej06",
+      "titulo": "Buscador del catálogo",
+      "pide": "Añadiendo filtros por luz, riego y tamaño.",
+      "desde": "2026-12-23T09:50:00Z",
+      "creado": "2026-12-22T09:00:00Z",
+      "etiqueta": "Catálogo",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej06"
+    },
+    {
+      "id": "ej07",
+      "titulo": "Cálculo de envío en el carrito",
+      "pide": "Esperando la decisión de la empresa de envíos para terminar.",
+      "desde": "2026-12-23T08:45:00Z",
+      "creado": "2026-12-20T10:00:00Z",
+      "etiqueta": "Carrito",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej07"
+    }
+  ],
+  "porCerrar": [
+    {
+      "id": "ej08",
+      "titulo": "Carrito: guardar entre visitas",
+      "pide": "Terminado y probado. Solo queda cerrarlo.",
+      "desde": "2026-12-20T13:00:00Z",
+      "creado": "2026-12-16T09:00:00Z",
+      "etiqueta": "Carrito",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej08"
+    },
+    {
+      "id": "ej09",
+      "titulo": "Importar el catálogo desde la hoja de cálculo",
+      "pide": "Las 180 plantas están cargadas.",
+      "desde": "2026-12-18T19:20:00Z",
+      "creado": "2026-12-15T10:00:00Z",
+      "etiqueta": "Catálogo",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej09"
+    },
+    {
+      "id": "ej10",
+      "titulo": "Menú y pie de página",
+      "pide": "Hecho en móvil y escritorio.",
+      "desde": "2026-12-17T12:45:00Z",
+      "creado": "2026-12-14T09:30:00Z",
+      "etiqueta": "Diseño",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej10"
+    },
+    {
+      "id": "ej11",
+      "titulo": "Cuenta de pruebas del banco",
+      "pide": "Configurada.",
+      "desde": "2026-12-16T16:00:00Z",
+      "creado": "2026-12-16T11:00:00Z",
+      "etiqueta": "Pago",
+      "fijo": false,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej11"
+    },
+    {
+      "id": "ej12",
+      "titulo": "Copia de seguridad diaria",
+      "pide": "Tarea programada: abierta a propósito.",
+      "desde": "2026-12-23T03:00:00Z",
+      "creado": "2026-12-10T09:00:00Z",
+      "etiqueta": "Programada",
+      "fijo": true,
+      "url": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej12"
+    }
+  ],
+  "registro": [
+    [
+      "Pago con tarjeta de ejemplo: pasa",
+      "2026-12-22T11:40:00Z"
+    ],
+    [
+      "Catálogo cargado (180 plantas)",
+      "2026-12-18T19:20:00Z"
+    ],
+    [
+      "Carrito guardado entre visitas",
+      "2026-12-20T13:00:00Z"
+    ],
+    [
+      "Diseño base aprobado",
+      "2026-12-12T17:00:00Z"
+    ],
+    [
+      "Dominio y alojamiento contratados",
+      "2026-12-09T10:15:00Z"
+    ],
+    [
+      "Arranque del proyecto",
+      "2026-12-05T09:00:00Z"
+    ]
+  ],
+  "plan": {
+    "titulo": "Plan de la tienda",
+    "media": 53,
+    "nota": "El avance de cada fase es la parte de sus tareas que está hecha. Las fases sin tareas definidas aparecen como «sin medir».",
+    "hiloFuente": "Plan de la tienda",
+    "urlFuente": "https://claude.ai/code/project/chan_EJEMPLO0000000000000000?thread=ej00",
+    "items": [
+      [
+        "Diseño",
+        100,
+        "Nada",
+        [
+          [
+            "Paleta y tipografía",
+            true
+          ],
+          [
+            "Menú y pie",
+            true
+          ],
+          [
+            "Página de inicio",
+            true
+          ]
+        ]
+      ],
+      [
+        "Catálogo",
+        75,
+        "Filtros del buscador",
+        [
+          [
+            "Importar las plantas",
+            true
+          ],
+          [
+            "Página de producto",
+            true
+          ],
+          [
+            "Fichas de cuidados",
+            true
+          ],
+          [
+            "Buscador con filtros",
+            false
+          ]
+        ]
+      ],
+      [
+        "Carrito",
+        67,
+        "Coste de envío",
+        [
+          [
+            "Añadir y quitar",
+            true
+          ],
+          [
+            "Guardar entre visitas",
+            true
+          ],
+          [
+            "Cálculo de envío",
+            false
+          ]
+        ]
+      ],
+      [
+        "Pago",
+        50,
+        "Prueba con tarjeta real",
+        [
+          [
+            "Cuenta de pruebas",
+            true
+          ],
+          [
+            "Pago con tarjeta de ejemplo",
+            true
+          ],
+          [
+            "Prueba con tarjeta real",
+            false
+          ],
+          [
+            "Facturas en PDF",
+            false
+          ]
+        ]
+      ],
+      [
+        "Envíos",
+        0,
+        "Elegir empresa y tarifas",
+        [
+          [
+            "Elegir empresa",
+            false
+          ],
+          [
+            "Tarifas por peso",
+            false
+          ],
+          [
+            "Seguimiento del paquete",
+            false
+          ]
+        ]
+      ],
+      [
+        "Textos legales",
+        25,
+        "Revisión de un abogado",
+        [
+          [
+            "Borrador de condiciones",
+            true
+          ],
+          [
+            "Política de devoluciones",
+            false
+          ],
+          [
+            "Aviso de cookies",
+            false
+          ],
+          [
+            "Revisión legal",
+            false
+          ]
+        ]
+      ],
+      [
+        "Correos al cliente",
+        null,
+        "Por definir qué correos se envían",
+        []
+      ],
+      [
+        "Lanzamiento",
+        null,
+        "Depende de envíos y textos legales",
+        []
+      ]
+    ]
+  },
+  "artefactos": [
+    {
+      "titulo": "Comparativa de empresas de envío",
+      "url": "https://claude.ai/artifact/ejemplo-envios",
+      "fecha": "2026-12-22T16:00:00Z"
+    },
+    {
+      "titulo": "Mapa de pantallas de la tienda",
+      "url": "https://claude.ai/artifact/ejemplo-pantallas",
+      "fecha": "2026-12-13T10:00:00Z"
+    },
+    {
+      "titulo": "Guía de estilo",
+      "url": "https://claude.ai/artifact/ejemplo-estilo",
+      "fecha": "2026-12-11T12:30:00Z"
+    }
+  ],
+  "diagramas": [
+    {
+      "titulo": "Recorrido de una compra",
+      "info": "Los pasos que da un cliente desde que entra hasta que recibe la planta, y qué parte de la tienda atiende cada uno.",
+      "codigo": "flowchart LR\n  A([Entra en la tienda]) --> B[Busca una planta]\n  B --> C[Página de producto]\n  C --> D{¿La añade?}\n  D -- Sí --> E[Carrito]\n  D -- No --> B\n  E --> F[Pago con tarjeta]\n  F --> G[Correo de confirmación]\n  G --> H[Envío]\n  H --> I([Recibe la planta])",
+      "ancho": 980
+    },
+    {
+      "titulo": "Cómo se guarda un pedido",
+      "info": "Las piezas de datos de la tienda y cómo se relacionan.",
+      "codigo": "erDiagram\n  CLIENTE ||--o{ PEDIDO : hace\n  PEDIDO ||--|{ LINEA : contiene\n  PLANTA ||--o{ LINEA : aparece_en\n  PEDIDO ||--|| ENVIO : genera\n  CLIENTE {\n    string nombre\n    string correo\n  }\n  PEDIDO {\n    date fecha\n    string estado\n  }\n  PLANTA {\n    string nombre\n    number precio\n  }",
+      "ancho": 760
+    }
+  ]
+}
