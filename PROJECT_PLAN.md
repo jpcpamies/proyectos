@@ -13,6 +13,7 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 | 2026-12-23 | Claude solo trabaja a petición. Releer archivos sí es automático (cada 15 min y al volver a la app). |
 | 2026-12-23 | Ningún porcentaje inventado: lo que no está medido sale como «sin medir» y no entra en los gráficos. |
 | 2026-12-23 | Repositorio privado, sin Sparkle ni imagen de disco por ahora. Por defecto, a falta de respuesta de Jordi. |
+| 2026-12-23 | La carpeta y el repositorio se llaman `proyectos`, sin prefijo «app-», como el resto de la familia. (Jordi) |
 | 2026-12-23 | Mermaid 13.0.0 va dentro de la app; es la única dependencia. Sankey descartado: no admite acentos ni «ñ». |
 
 ## Fases
