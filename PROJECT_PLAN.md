@@ -2,7 +2,7 @@
 
 App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma el panel del skill `progreso-del-proyecto` y le pone la piel de la familia (TeleProm, Archivador Skills, Cafeína).
 
-**Estado:** Fase 1 entregada el 2026-12-23, pendiente de que Jordi la valide. **Siguiente:** elegir icono y cerrar la lista de diagramas.
+**Estado:** Fase 1 entregada el 2026-12-23, pendiente de que Jordi la valide. **Siguiente:** cerrar la lista de diagramas.
 
 ## Decisiones
 
@@ -14,6 +14,7 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 | 2026-12-23 | Ningún porcentaje inventado: lo que no está medido sale como «sin medir» y no entra en los gráficos. |
 | 2026-12-23 | Repositorio privado, sin Sparkle ni imagen de disco por ahora. Por defecto, a falta de respuesta de Jordi. |
 | 2026-12-23 | La carpeta y el repositorio se llaman `proyectos`, sin prefijo «app-», como el resto de la familia. (Jordi) |
+| 2026-12-23 | Icono: variante «a», el cohete grande a 45° con base ancha de humo. (Jordi) |
 | 2026-12-23 | Mermaid 13.0.0 va dentro de la app; es la única dependencia. Sankey descartado: no admite acentos ni «ñ». |
 
 ## Fases
@@ -30,7 +31,7 @@ App nativa de Mac para ver y navegar todos los proyectos desde un sitio. Retoma 
 - [x] Tres variantes del icono (`docs/icono/`)
 
 ### Fase 2 · Lo que decide Jordi
-- [ ] Elegir la variante del icono (a, b o c)
+- [x] Elegir la variante del icono: la «a» (Jordi, 2026-12-23). Las variantes b y c quedan en `docs/icono/` y en `src/icon.swift`, sin usar
 - [ ] Repasar la tabla de diagramas: cuáles se quedan
 - [ ] Probar con un clic si `claude://` abre el hilo en la app de Claude
 - [ ] Decidir cómo llega el `datos.json` de los proyectos de Claude (como JORDI OS) a una carpeta del Mac
