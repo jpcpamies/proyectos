@@ -1,0 +1,10 @@
+build.noindex/
+build/
+dist/
+.DS_Store
+__pycache__/
+node_modules/
+.claude/
+# Real project data never goes in the repository: only the made-up example in samples/.
+datos-reales/
+*.local.json
