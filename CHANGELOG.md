@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.1.1 — 2026-12-27
+
+- Icono nuevo: un cohete de cristal. El mismo dibujo, sin fondo, acompaña al nombre de la app.
+- Modo oscuro: la app sigue el aspecto del Mac, también si cambia mientras está abierta, diagramas incluidos. El modo claro no cambia.
+- Menús más limpios: sin iconos y con todo el texto alineado a la izquierda. El menú Proyectos dice qué versión tienes.
+
 ## 0.1.0 — 2026-12-23
 
 - Primera versión: app nativa para Mac con el aspecto de la familia.
