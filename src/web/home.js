@@ -15,7 +15,7 @@
     return h(
       'span.ring',
       { style: { width: size + 'px', height: size + 'px' }, title: pct === null || pct === undefined ? 'Avance sin medir' : `Avance del plan: ${pct} %` },
-      h('span', { html: `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${mid}" cy="${mid}" r="${r}" fill="none" stroke="#ecebf5" stroke-width="${stroke}"/>${arc}</svg>` }),
+      h('span', { html: `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${mid}" cy="${mid}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${stroke}"/>${arc}</svg>` }),
       h('b', { class: pct === null || pct === undefined ? 'none' : '' }, pct === null || pct === undefined ? '—' : pct + '%'),
     );
   };

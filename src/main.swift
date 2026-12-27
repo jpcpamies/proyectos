@@ -19,7 +19,7 @@
 // once a day, shows the new version and replaces the app. Off in snapshots and with --state.
 //
 // Development helpers:
-//   Proyectos --snapshot out.png [--delay 2.5] [--eval "js"] [--state file.json] [--size 1240x820]
+//   Proyectos --snapshot out.png [--delay 2.5] [--eval "js"] [--state file.json] [--size 1240x820] [--appearance dark]
 // loads the app, optionally runs some JavaScript, prints window.__out, writes a PNG and quits.
 //   PROYECTOS_CLAUDE_BIN=/path/to/fake-claude   uses that executable instead of the real one.
 import AppKit
@@ -462,6 +462,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         var size = NSSize(width: 1240, height: 820)
         if let s = argument("--size")?.split(separator: "x").compactMap({ Double($0) }), s.count == 2 { size = NSSize(width: s[0], height: s[1]) }
+        // Pictures are light unless asked for; the app itself follows the system.
+        if argument("--snapshot") != nil { NSApp.appearance = NSAppearance(named: argument("--appearance") == "dark" ? .darkAqua : .aqua) }
         window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                           backing: .buffered, defer: false)
@@ -469,7 +471,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.minSize = NSSize(width: 860, height: 560)
-        window.backgroundColor = .white
+        // The same grounds as --bg in app.css, so nothing flashes white before the page is drawn.
+        window.backgroundColor = NSColor(name: nil) { look in
+            look.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(srgbRed: 33 / 255, green: 33 / 255, blue: 33 / 255, alpha: 1) : .white
+        }
+        if webView.responds(to: NSSelectorFromString("_setDrawsBackground:")) { webView.setValue(false, forKey: "drawsBackground") }
         window.isReleasedWhenClosed = false
         window.collectionBehavior.insert(.fullScreenPrimary)
         // The page fills the whole window, title bar included, so a web view alone would swallow
@@ -762,6 +768,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         add("Proyectos", [
             item("Acerca de Proyectos", #selector(NSApplication.orderFrontStandardAboutPanel(_:))),
+            item("Versión \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")", nil),
             item("Buscar actualizaciones…", #selector(checkForUpdates)),
             .separator(),
             item("Ajustes…", #selector(openSettings), ","),
@@ -837,6 +844,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     }
 }
 
+// macOS 26 puts icons on some menu items by itself and indents the rest: menus are text only.
+UserDefaults.standard.register(defaults: ["NSMenuEnableActionImages": false])
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate

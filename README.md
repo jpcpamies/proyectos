@@ -87,7 +87,7 @@ Hace falta macOS 13 o posterior y las herramientas de línea de comandos de Xcod
 scripts/build.sh
 ```
 
-Compila `src/main.swift`, genera el icono con `src/icon.swift`, firma e instala en `/Applications/Proyectos.app`. Con `--no-install` solo compila.
+Compila `src/main.swift`, firma e instala en `/Applications/Proyectos.app`. Con `--no-install` solo compila.
 
 Para publicar una versión: sube el número en `src/Info.plist` (los dos campos, iguales), añade su sección en `CHANGELOG.md` y ejecuta `scripts/release.sh`. Deja en `dist/` la imagen de disco universal, su huella y `appcast.xml`, que se adjuntan a la Release `v<versión>`. La firma de las actualizaciones usa una clave privada que solo está en el llavero del autor.
 
@@ -100,7 +100,7 @@ python3 scripts/demo.py
 Monta en `build.noindex/demo/` los proyectos inventados de `samples/` con fechas de hoy y escribe la ruta de un archivo de ajustes. Con él:
 
 - `build.noindex/Proyectos.app/Contents/MacOS/Proyectos --state <archivo>` abre la app con la demo.
-- Añadiendo `--snapshot salida.png [--eval "js"] [--size 1240x780] [--delay 3]` saca una captura y se cierra.
+- Añadiendo `--snapshot salida.png [--eval "js"] [--size 1240x780] [--delay 3] [--appearance dark]` saca una captura y se cierra.
 - `python3 scripts/dev.py --fake` sirve la interfaz en `http://localhost:8767/` para trabajarla en un navegador.
 - `PROYECTOS_CLAUDE_BIN=scripts/fake-claude` sustituye a Claude Code por un doble que lee las casillas del `PROJECT_PLAN.md`.
 
@@ -108,7 +108,7 @@ Monta en `build.noindex/demo/` los proyectos inventados de `samples/` con fechas
 
 - `src/main.swift`: la ventana, los menús y el puente con la web. Un solo archivo, compilado con `swiftc`.
 - `src/web/`: la interfaz, en HTML, CSS y JavaScript sin empaquetador. Un archivo por vista, colgando del global `PR`.
-- `src/icon.swift`: dibuja el icono.
+- `src/icon.svg`: el dibujo del icono; `src/AppIcon.icns` es su versión para macOS y `src/web/logo.png`, el dibujo sin fondo.
 - `src/dmg-background.swift` y `src/dmg-guide.html`: fondo y guía de la imagen de disco.
 - `scripts/`: compilar, publicar, demo, servidor de desarrollo y doble de Claude.
 - `samples/`: proyectos de ejemplo inventados.

@@ -140,16 +140,8 @@
       html: `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ''}</svg>`,
     });
 
-  /** The mark of the app: a small rocket in the lilac → blue of the icon. */
-  PR.rocket = (size = 24) =>
-    h('span.ic', {
-      html: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
-        <defs><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3A8FF"/><stop offset=".5" stop-color="#6F86F9"/><stop offset="1" stop-color="#3328F4"/></linearGradient></defs>
-        <path d="M20.6 3.4c-4.300-.5-8 1-10.700 4.400l-3.300.5c-.5.1-.9.4-1.100.8L4.100 12l3.500.4 4 4 .4 3.500 2.900-1.400c.4-.2.7-.6.8-1.100l.5-3.300c3.400-2.700 4.900-6.400 4.400-10.700z" fill="url(#rk)"/>
-        <circle cx="14.700" cy="9.300" r="1.900" fill="#F4F6FF"/>
-        <path d="M6.800 15.200c-1.500.5-2.400 1.900-2.800 4.800 2.900-.4 4.300-1.300 4.800-2.800z" fill="#C3A8FF"/>
-      </svg>`,
-    });
+  /** The drawing of the icon, without its tile: `size` is its height. */
+  PR.rocket = (size = 22) => h('img.logo', { src: 'logo.png', alt: '', style: { height: size + 'px' } });
 
   /** A path as people write it: «~/Documents/GitHub/app» instead of the full route to the home folder. */
   PR.shortPath = (p) => (PR.info && PR.info.home && String(p).startsWith(PR.info.home + '/') ? '~' + String(p).slice(PR.info.home.length) : p);
